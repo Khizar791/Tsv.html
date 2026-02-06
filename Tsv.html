@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Only You 💖</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@500;700&display=swap');
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: radial-gradient(circle at top, #ff77b7, #3a0018);
+  overflow:hidden;
+  font-family:"Poppins",sans-serif;
+  color:white;
+}
+
+/* ===== BACKGROUND PARTICLES ===== */
+.particle{
+  position:absolute;
+  width:6px;
+  height:6px;
+  background:rgba(255,255,255,0.7);
+  border-radius:50%;
+  animation: drift linear infinite;
+}
+
+@keyframes drift{
+  from{transform:translateY(100vh);opacity:0;}
+  10%{opacity:0.7;}
+  to{transform:translateY(-120vh);opacity:0;}
+}
+
+/* ===== CARD ===== */
+.card{
+  width:min(92vw,540px);
+  padding:32px 26px;
+  background:rgba(255,255,255,0.14);
+  border:1px solid rgba(255,255,255,0.25);
+  border-radius:26px;
+  backdrop-filter:blur(14px);
+  box-shadow:0 30px 90px rgba(0,0,0,0.4);
+  text-align:center;
+  position:relative;
+  z-index:5;
+  animation: heartbeat 3s infinite;
+}
+
+@keyframes heartbeat{
+  0%,100%{box-shadow:0 30px 90px rgba(0,0,0,0.4);}
+  50%{box-shadow:0 35px 110px rgba(255,105,180,0.6);}
+}
+
+h1{
+  font-family:"Playfair Display",serif;
+  font-size:2.4rem;
+  margin-bottom:10px;
+}
+
+.name{
+  color:#ffe08a;
+}
+
+p{
+  font-size:1.05rem;
+  line-height:1.6;
+  opacity:0.95;
+  min-height:84px;
+}
+
+/* ===== TYPEWRITER CURSOR ===== */
+.cursor{
+  display:inline-block;
+  width:2px;
+  height:1em;
+  background:white;
+  animation:blink 1s infinite;
+  vertical-align:middle;
+}
+
+@keyframes blink{
+  0%,50%{opacity:1;}
+  51%,100%{opacity:0;}
+}
+
+/* ===== BUTTONS ===== */
+.buttons{
+  margin-top:22px;
+  display:flex;
+  justify-content:center;
+  gap:14px;
+  flex-wrap:wrap;
+}
+
+button{
+  border:none;
+  border-radius:999px;
+  padding:13px 22px;
+  font-size:1rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s ease;
+}
+
+.yes{
+  background:white;
+  color:#7a0030;
+}
+
+.yes:hover{
+  transform:scale(1.08);
+}
+
+.no{
+  background:rgba(0,0,0,0.3);
+  color:white;
+  border:1px solid rgba(255,255,255,0.4);
+  position:relative;
+}
+
+/* ===== MESSAGE ===== */
+.message{
+  margin-top:22px;
+  font-size:1.15rem;
+  font-weight:600;
+  min-height:32px;
+}
+
+/* ===== HEART CONFETTI ===== */
+.heart{
+  position:absolute;
+  width:16px;
+  height:16px;
+  background:#fff;
+  transform:rotate(45deg);
+  animation: floatUp linear infinite;
+  opacity:0.8;
+}
+
+.heart::before,
+.heart::after{
+  content:"";
+  position:absolute;
+  width:16px;
+  height:16px;
+  background:#fff;
+  border-radius:50%;
+}
+
+.heart::before{left:-8px;}
+.heart::after{top:-8px;}
+
+@keyframes floatUp{
+  from{transform:translateY(0) rotate(45deg);opacity:0;}
+  10%{opacity:0.9;}
+  to{transform:translateY(-130vh) rotate(45deg);opacity:0;}
+}
+
+.footer{
+  margin-top:14px;
+  font-size:0.9rem;
+  opacity:0.75;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Hey <span class="name" id="name"></span> 💘</h1>
+  <p id="text"></p>
+  <div class="buttons">
+    <button class="yes" onclick="accept()">YES 💍💖</button>
+    <button class="no" id="noBtn" onmouseenter="escape()">No 😌</button>
+  </div>
+  <div class="message" id="msg"></div>
+  <div class="footer">Made with a dangerously sincere heart 💗</div>
+</div>
+
+<script>
+/* ===== CUSTOM NAME ===== */
+const valentineName = "Tahfeez";
+document.getElementById("name").innerText = valentineName;
+
+/* ===== TYPEWRITER EFFECT ===== */
+const textEl = document.getElementById("text");
+const story = [
+  "I searched for perfect words…",
+  "But perfection is overrated.",
+  "All I really know is this:",
+  "In a chaotic world — I choose you.",
+  "",
+  "So tell me…",
+  "Will you be my Valentine? 🌹"
+];
+
+let line = 0;
+let char = 0;
+
+function type(){
+  if(line < story.length){
+    if(char < story[line].length){
+      textEl.innerHTML += story[line].charAt(char);
+      char++;
+      setTimeout(type, 40);
+    } else {
+      textEl.innerHTML += "<br>";
+      char = 0;
+      line++;
+      setTimeout(type, 450);
+    }
+  } else {
+    textEl.innerHTML += '<span class="cursor"></span>';
+  }
+}
+type();
+
+/* ===== YES BUTTON ===== */
+function accept(){
+  document.getElementById("msg").innerHTML =
+    "You just made this universe a little brighter 😭💖";
+  heartExplosion();
+}
+
+/* ===== NO BUTTON AI ===== */
+const noBtn = document.getElementById("noBtn");
+let fear = 1;
+
+function escape(){
+  const maxX = window.innerWidth - noBtn.offsetWidth;
+  const maxY = window.innerHeight - noBtn.offsetHeight;
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  noBtn.style.position = "absolute";
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+
+  fear++;
+  if(fear > 6){
+    noBtn.innerText = "YES 😳💖";
+    noBtn.className = "yes";
+    noBtn.onclick = accept;
+  }
+}
+
+/* ===== HEART CONFETTI ===== */
+function heartExplosion(){
+  for(let i=0;i<60;i++){
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.style.left = Math.random()*100 + "vw";
+    h.style.bottom = "-20px";
+    h.style.animationDuration = (3 + Math.random()*3) + "s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  }
+}
+
+/* ===== BACKGROUND PARTICLES ===== */
+for(let i=0;i<40;i++){
+  const p = document.createElement("div");
+  p.className = "particle";
+  p.style.left = Math.random()*100 + "vw";
+  p.style.animationDuration = (6 + Math.random()*8) + "s";
+  p.style.animationDelay = Math.random()*5 + "s";
+  document.body.appendChild(p);
+}
+</script>
+
+</body>
+  </html>
